@@ -1,7 +1,7 @@
 import os
 os.system("cls")
 
-paqute={
+paquete={
     'TW001': ['Caribe Express', 'Relax', 7 , True, False, 'Santiago'],
     'TW002': ['Aventura Patagonia', 'Aventura', 10, False, True,'Puerto Montt'],
     'TW003': ['Europa Cultural', 'cultural',15,True,False, 'Santiago'],
@@ -21,15 +21,34 @@ oferta= {
 }
 
 def cupos_tipo():
- print("HOLA")
-def busqueda_precio(paquete, oferta, p_min, p_max):
-   print("...")
+ print('''CUPOS POR TIPO DE PAQUETE
+--------------------------------------''')
+ 
+def busqueda_precio():
+  print('''BUSQUEDA POR PRECIOS
+-----------------------------------------------''')
+  try:
+            p_minimo = int(input("Ingrese el precio minimo: "))
+            p_max = int(input("Ingrese precio maximo: "))
+  except ValueError:
+            print("Debe ingresar numeros enteros.")
+  except ValueError:
+       print("Debe ingresar numeos enteros")
+
+
 def buscar_codigo():
-   print("...")
+   print('''BUSCAR POR CODIGO
+-----------------------------------------------''')
+   
+
+
 def actualizar_precio():
-    print("...")
+    print('''ACTUALIZAR PRECIO
+-----------------------------------------------''')
 
 def Agregar_paquete():
+    print('''AGREGAR PAQUETE
+-------------------------------------------------''')
     codigo=str(input("Ingrese codigo del paquete: ")).strip() .lower()
     nombre=str(input("Ingrese Nombre del paquete: ")).strip() .lower()
     tipo=str(input("Ingrese el tipo (Aventura/relax/cultural): ")).lower()
@@ -38,22 +57,37 @@ def Agregar_paquete():
     except ValueError:
        print("Error, ingrese un numero ")
     vuelo=str(input("¿Incluye vuelo? (s/n)"))
+    if vuelo == "s":
+        True
+    else:
+       False
+
     guia=str(input("Incluye guia turistico (s/n): "))
+    if guia == "s":
+        True
+    else:
+       False
     ciudad=str(int("Ingrese ciudad base: "))
     try:
      precio=int(input("Ingrese precio: "))
     except ValueError:
        print("ERROR, ingrese solo numeros") 
     cupos=int(input("Ingrese cupos: "))  
+    paquete[Agregar_paquete].append(codigo, nombre, tipo,duracion,vuelo,guia,ciudad,precio,cupos)
+    print("Paquete agregado")
 
 
 def Eliminar_paquete():
-   print("...")
+    print('''ELIMINAR PAQUETE
+------------------------------------------''')
+    nombre = input("Ingrese nombre del paquete a eliminar: ")
+    for nombre in paquete.values():
+        if nombre in paquete:
+            paquete.remove(nombre)
+            break
 
 
-
-def leer_opcion():
- while True:
+while True:
     try:
         print('''
     ========== MENÚ PRINCIPAL==========
@@ -66,23 +100,19 @@ def leer_opcion():
     ======================================
     ''')
         opcion= int(input("Ingrese opcion: "))
-        if opcion == "1":
+        if opcion == 1:
           cupos_tipo()
-        elif opcion == "2":
-          #busqueda_precio()
-        elif opcion == "3":
+        elif opcion == 2:
+          busqueda_precio()
+        elif opcion == 3:
           actualizar_precio()
-        elif opcion == "4":
+        elif opcion == 4:
           Agregar_paquete()
-        elif opcion == "5":
+        elif opcion == 5:
          Eliminar_paquete()
-      #  else:
+        elif opcion == 6:
          print("PROGRAMA FINALIZADO...")
-        break
+         break
     except ValueError:
       print("INGRESE UNA OPCION VALIDA")
 
-
-
-# For[colaccion de datos] in  items: 
-# key , value
